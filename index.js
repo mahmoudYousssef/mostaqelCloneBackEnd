@@ -14,7 +14,8 @@ const fs = require('fs');
 
 // Remove Pusher configuration
 // Add Ably configuration
-const ably = new Ably.Rest(process.env.ABLY_API_KEY);
+// Realtime is optional: only build the Ably client when a key is configured.
+const ably = process.env.ABLY_API_KEY ? new Ably.Rest(process.env.ABLY_API_KEY) : null;
 
 // Make ably accessible to routes
 app.set('ably', ably);
@@ -41,14 +42,18 @@ app.use(cors({
 
 //pusher
 
-const pusher = new Pusher({
-  appId: process.env.PUSHER_APP_ID,
-  key: process.env.PUSHER_KEY,
-  secret: process.env.PUSHER_SECRET,
-  cluster: process.env.PUSHER_CLUSTER,
-  useTLS: true
-
-});
+// Realtime is optional: only build the Pusher client when all four values are set.
+const pusherKeys = ['PUSHER_APP_ID', 'PUSHER_KEY', 'PUSHER_SECRET', 'PUSHER_CLUSTER'];
+const pusher = pusherKeys.every((k) => process.env[k])
+  ? new Pusher({
+      appId: process.env.PUSHER_APP_ID,
+      key: process.env.PUSHER_KEY,
+      secret: process.env.PUSHER_SECRET,
+      cluster: process.env.PUSHER_CLUSTER,
+      useTLS: true
+    })
+  : null;
+app.set('pusher', pusher);
 
 
 console.log('Pusher configuration:', {

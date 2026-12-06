@@ -1,4 +1,5 @@
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+// Stripe is optional: payments are disabled when no key is configured.
+const stripe = process.env.STRIPE_SECRET_KEY ? require('stripe')(process.env.STRIPE_SECRET_KEY) : null;
 const Transaction = require('../models/Transaction');
 const Project = require('../models/project');
 const User = require('../models/users');

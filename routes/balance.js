@@ -6,7 +6,8 @@ let router = express.Router();
 // const stripe = require('stripe')(`${process.env.STRIPE_SECRET_KEY}`); 
 const User = require('../models/users');
 const {charge} = require('../controllers/balance')
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+// Stripe is optional: payments are disabled when no key is configured.
+const stripe = process.env.STRIPE_SECRET_KEY ? require('stripe')(process.env.STRIPE_SECRET_KEY) : null;
 
 router.post('/charge',charge)
 
