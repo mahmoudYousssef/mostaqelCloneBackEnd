@@ -69,3 +69,17 @@ index.js       entry point
 ## API routes
 
 `/users`, `/messages`, `/conversations`, `/payment`, `/paypal`, `/categories`, `/proposals`, `/reviews`, `/projects`, `/complaints`, `/admins`, `/notifications`, `/skills`, `/portfolio`, `/balance`, `/transactions`, `/earning`, `/platformEarnings`
+
+## Demo data
+
+`npm run seed` inserts a small set of demo records through the models: two clients, four freelancers with skills and portfolio items, six projects, five proposals and two reviews. Every seeded account uses an `@mostaqel.demo` email, which is how the script recognises its own rows, so it never touches real data. It is safe to re-run: it exits early if the demo rows are already there, and `node scripts/seed.js --force` wipes and re-inserts them.
+
+```bash
+MYDB="your_mongodb_connection_string" npm run seed
+```
+
+Demo logins (password `Demo1234!`): `sara.ibrahim@mostaqel.demo` (freelancer) and `nour.hassan@mostaqel.demo` (client).
+
+## Optional integrations
+
+Realtime chat (Pusher, Ably) and payments (Stripe, PayPal) are optional. Their clients are only created when the matching environment variables are set, so the API boots and serves everything else without them. With no keys, the messaging, balance, payment and payout endpoints return errors and the rest of the app works normally.
