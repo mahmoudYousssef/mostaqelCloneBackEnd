@@ -1,135 +1,71 @@
-<a href="https://deepwiki.com/abdelrahman-elsaady/mostaqelCloneBackEnd"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
 # Mostaqel Backend API
 
-A robust backend API for a freelancing platform built with Node.js, Express, and MongoDB.
+REST API for a freelance marketplace, built with Node.js, Express and MongoDB. The frontend is in [Mostaqel](https://github.com/mahmoudYousssef/Mostaqel).
 
-## 🚀 Features
+Built as the ITI graduation project by a team. My part: payments (Stripe and PayPal) and parts of the frontend and backend.
 
-- User Authentication and Authorization
-- Real-time messaging using Pusher and Ably
-- Payment integration (PayPal, Stripe)
-- Project Management
-- Proposal System
-- Review System
-- Portfolio Management
-- Admin Dashboard
-- Notification System
-- File Upload System
-- Category Management
-- Skills Management
-- Complaint System
-- Balance and Transaction Management
-- Platform Earnings Tracking
+There is no live deployment right now.
 
-## 🛠️ Tech Stack
+## Features
 
-- **Runtime Environment:** Node.js
-- **Framework:** Express.js
-- **Database:** MongoDB with Mongoose
-- **Real-time Communication:** Pusher, Ably, Socket.io
-- **Payment Processing:** PayPal, Stripe
-- **File Upload:** Multer, Sharp
-- **Authentication:** JWT, bcryptjs
-- **Validation:** Joi, Validator
-- **Image Processing:** Cloudinary
-- **Environment Variables:** dotenv
+- User accounts with JWT authentication and hashed passwords
+- Projects, proposals, reviews, portfolio and skills
+- Real-time messaging and conversations (Pusher, Ably, Socket.IO)
+- Payments with Stripe and PayPal, plus balance, transactions and earnings
+- Admin routes, complaints and notifications
+- Request validation with Joi
 
-## 📋 Prerequisites
+## Tech stack
 
-- Node.js (v14 or higher)
-- MongoDB
-- PayPal Developer Account
-- Stripe Account
-- Pusher Account
-- Ably Account
+Node.js, Express, MongoDB with Mongoose, JWT, bcryptjs, Stripe, PayPal, Pusher, Ably, Socket.IO, Multer, Joi.
 
-## 🔧 Installation
+## Run locally
 
-1. Clone the repository:
+You need Node.js 18 or newer and a MongoDB database. Stripe, PayPal, Pusher and Ably accounts are needed for those features.
+
 ```bash
-git clone [repository-url]
+git clone https://github.com/mahmoudYousssef/mostaqelCloneBackEnd.git
 cd mostaqelCloneBackEnd
-```
-
-2. Install dependencies:
-```bash
 npm install
 ```
 
-3. Create a `.env` file in the root directory with the following variables:
+Create `.env`:
+
 ```env
+PORT=3344
 MYDB=your_mongodb_connection_string
+SECRET=your_jwt_secret
+JWT_SECRET=your_jwt_secret
+FRONTEND_URL=http://localhost:3000
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+PAYPAL_CLIENT_ID=your_paypal_client_id
+PAYPAL_CLIENT_SECRET=your_paypal_client_secret
 PUSHER_APP_ID=your_pusher_app_id
 PUSHER_KEY=your_pusher_key
 PUSHER_SECRET=your_pusher_secret
 PUSHER_CLUSTER=your_pusher_cluster
 ABLY_API_KEY=your_ably_api_key
-PORT=3344
 ```
 
-4. Start the server:
 ```bash
 npm start
 ```
 
-## 📁 Project Structure
+The server listens on `PORT` (default 3344). `npm start` runs nodemon.
+
+## Folder structure
 
 ```
-mostaqelCloneBackEnd/
-├── controllers/     # Business logic
-├── models/         # Database models
-├── routes/         # API routes
-├── middlewares/    # Custom middlewares
-├── uploads/        # File uploads
-├── static/         # Static files
-└── index.js        # Application entry point
+controllers/   request handling and business logic
+models/        Mongoose models
+routes/        API routes
+middlewares/   custom middleware
+uploads/       uploaded files
+static/        static files
+index.js       entry point
 ```
 
-## 🔌 API Endpoints
+## API routes
 
-- `/users` - User management
-- `/messages` - Messaging system
-- `/payment` - Payment processing
-- `/categories` - Category management
-- `/proposals` - Proposal system
-- `/reviews` - Review system
-- `/projects` - Project management
-- `/complaints` - Complaint system
-- `/admins` - Admin operations
-- `/notifications` - Notification system
-- `/skills` - Skills management
-- `/portfolio` - Portfolio management
-- `/balance` - Balance management
-- `/conversations` - Conversation management
-- `/transactions` - Transaction history
-- `/paypal` - PayPal integration
-- `/earning` - Earnings management
-- `/platformEarnings` - Platform earnings tracking
-
-## 🔒 Security
-
-- JWT Authentication
-- Password Hashing with bcrypt
-- CORS enabled
-- Environment Variables for sensitive data
-- Input validation using Joi
-- Secure file upload handling
-
-## 🚀 Deployment
-
-The application can be deployed on various platforms:
-- Heroku (using Procfile)
-- Vercel (using vercel.json)
-- Netlify (using netlify.toml)
-
-## 📝 License
-
-ISC
-
-## 👥 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+`/users`, `/messages`, `/conversations`, `/payment`, `/paypal`, `/categories`, `/proposals`, `/reviews`, `/projects`, `/complaints`, `/admins`, `/notifications`, `/skills`, `/portfolio`, `/balance`, `/transactions`, `/earning`, `/platformEarnings`
