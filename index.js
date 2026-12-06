@@ -27,9 +27,14 @@ console.log('Ably configuration:', {
 
 // Create uploads directory if it doesn't exist
 const uploadsDir = path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-    fs.mkdirSync(uploadsDir, { recursive: true });
-    console.log('Uploads directory created at:', uploadsDir);
+try {
+    if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
+        console.log('Uploads directory created at:', uploadsDir);
+    }
+} catch (err) {
+    // Read-only filesystems (serverless hosts) cannot create the folder; uploads are unavailable there.
+    console.log('Uploads directory unavailable:', err.message);
 }
 
 // Add this log to verify the directory is being served
@@ -176,9 +181,14 @@ app.use('/uploads', (req,res)=>{
 });
 
 const PORT = process.env.PORT || 3344;
-app.listen(PORT, () => {
-  console.log(`Server running on portt ${PORT}`);
-});
+// On serverless hosts (Vercel) the platform calls the exported app instead of a long-running listener.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running on portt ${PORT}`);
+  });
+}
+
+module.exports = app;
 
 // Make io accessible to our router
 app.set('pusher', pusher);

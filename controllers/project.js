@@ -4,7 +4,7 @@
 const projectModel = require('../models/project');
 const proposalModel = require('../models/proposals');
 const Transaction = require('../models/Transaction');
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const stripe = process.env.STRIPE_SECRET_KEY ? require('stripe')(process.env.STRIPE_SECRET_KEY) : null;
 const User = require('../models/users');
 let createProject = async (req, res , next) => {
 
@@ -165,6 +165,11 @@ let acceptProposal = async (req, res) => {
     // Calculate platform fee (15%)
     const platformFee = proposal.amount * 0.15;
     const totalAmount = proposal.amount + platformFee;
+
+    // Payments are optional: without a Stripe key the accept-proposal flow stops here.
+    if (!stripe) {
+      return res.status(503).json({ message: 'Payments are disabled in this demo (no Stripe key configured).' });
+    }
 
     // Create payment intent for the client
     const paymentIntent = await stripe.paymentIntents.create({
