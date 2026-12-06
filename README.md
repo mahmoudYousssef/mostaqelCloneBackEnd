@@ -1,10 +1,11 @@
 # Mostaqel Backend API
 
+API: https://mostaqel-api-omega.vercel.app
+
 REST API for a freelance marketplace, built with Node.js, Express and MongoDB. The frontend is in [Mostaqel](https://github.com/mahmoudYousssef/Mostaqel).
 
 Built as the ITI graduation project by a team.
 
-There is no live deployment right now.
 
 ## Features
 
