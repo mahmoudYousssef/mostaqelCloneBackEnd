@@ -5,6 +5,10 @@ REST API for a freelance marketplace, built with Node.js, Express and MongoDB. T
 Built as the ITI graduation project by a team.
 
 
+![Chrome showing a successful local categories endpoint response with seeded sample categories](docs/local-categories.png)
+
+*Actual response from the running Express API on a local demo database. The [frontend repository](https://github.com/mahmoudYousssef/Mostaqel) shows the marketplace UI.*
+
 ## Features
 
 - User accounts with JWT authentication and hashed passwords
@@ -25,7 +29,7 @@ You need Node.js 18 or newer and a MongoDB database. Stripe, PayPal, Pusher and 
 ```bash
 git clone https://github.com/mahmoudYousssef/mostaqelCloneBackEnd.git
 cd mostaqelCloneBackEnd
-npm install
+npm ci
 ```
 
 Create `.env`:
@@ -53,6 +57,12 @@ npm start
 
 The server listens on `PORT` (default 3344). `npm start` runs nodemon.
 
+## Architecture decisions
+
+- **Boundaries:** Express routes group actions by domain, controllers handle requests, and Mongoose models describe stored data. The frontend calls these interfaces rather than talking directly to the database.
+- **Marketplace entities:** projects, proposals, profiles and reviews are separate collections connected by IDs. The demo seed is a way to see those relationships using a local database.
+- **Third-party services:** payment and realtime flows depend on separately configured services. Start with a local database and the public `GET /categories` endpoint before exercising optional integrations. Use a throwaway database for the demo seed, and never use live payment keys for local testing.
+
 ## Folder structure
 
 ```
@@ -71,7 +81,7 @@ index.js       entry point
 
 ## Demo data
 
-`npm run seed` inserts a small set of demo records through the models: two clients, four freelancers with skills and portfolio items, six projects, five proposals and two reviews. Every seeded account uses an `@mostaqel.demo` email, which is how the script recognises its own rows, so it never touches real data. It is safe to re-run: it exits early if the demo rows are already there, and `node scripts/seed.js --force` wipes and re-inserts them.
+`npm run seed` inserts a small set of demo records through the models: two clients, four freelancers with skills and portfolio items, five projects, five proposals and two reviews. Every seeded account uses an `@mostaqel.demo` email, which is how the script recognises its own rows, so it never touches real data. It is safe to re-run: it exits early if the demo rows are already there, and `node scripts/seed.js --force` wipes and re-inserts them.
 
 ```bash
 MYDB="your_mongodb_connection_string" npm run seed
